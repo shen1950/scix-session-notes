@@ -1,0 +1,116 @@
+{
+  "ok": true,
+  "data": {
+    "authMode": null,
+    "canEdit": true,
+    "canTransferOwnership": true,
+    "certified": false,
+    "certifiedAt": null,
+    "certifiedBy": null,
+    "componentBuildError": null,
+    "componentBundleUrl": null,
+    "componentCssUrl": null,
+    "componentManifest": null,
+    "componentStatus": "none",
+    "currentPublishedVersionId": "skillver_aBlHs0eM6VLGbsajJzxhFc1d",
+    "files": [
+      {
+        "name": "SKILL.md",
+        "path": "SKILL.md",
+        "type": "file"
+      },
+      {
+        "children": [
+          {
+            "name": "schema-notes.md",
+            "path": "references/schema-notes.md",
+            "type": "file"
+          }
+        ],
+        "name": "references",
+        "path": "references",
+        "type": "directory"
+      },
+      {
+        "children": [
+          {
+            "name": "README.md",
+            "path": "scripts/README.md",
+            "type": "file"
+          },
+          {
+            "name": "session_notes.py",
+            "path": "scripts/session_notes.py",
+            "type": "file"
+          }
+        ],
+        "name": "scripts",
+        "path": "scripts",
+        "type": "directory"
+      },
+      {
+        "children": [
+          {
+            "name": "test_session_notes.py",
+            "path": "tests/test_session_notes.py",
+            "type": "file"
+          }
+        ],
+        "name": "tests",
+        "path": "tests",
+        "type": "directory"
+      },
+      {
+        "name": "LICENSE",
+        "path": "LICENSE",
+        "type": "file"
+      },
+      {
+        "name": "README.md",
+        "path": "README.md",
+        "type": "file"
+      }
+    ],
+    "manifest": {
+      "configSchema": [],
+      "description": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+      "l0": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+      "l1": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+      "name": "scix-session-notes",
+      "permissions": [],
+      "type": "local",
+      "version": "1.0.0"
+    },
+    "owner": {
+      "displayName": "Reinforcement-Learning",
+      "kind": "user",
+      "userId": "4804434"
+    },
+    "presentation": {
+      "descriptionZh": null,
+      "nameZh": null
+    },
+    "scixVisible": false,
+    "source": "upload",
+    "stableSkillId": 2579,
+    "versioningState": "ready"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "bc1c248f-f916-460c-80d6-fe4df0c49e86",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills detail",
+    "duration_ms": 438,
+    "timestamp": 1797531665
+  }
+}

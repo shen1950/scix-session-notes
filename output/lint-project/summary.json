@@ -1,12 +1,12 @@
 {
   "tool": "scix-skill-lint",
   "version": "1.0.0",
-  "generated_at": "2026-12-17T18:19:37Z",
+  "generated_at": "2026-12-17T18:21:22Z",
   "fail_on": "error",
   "summary": {
     "skills": 1,
     "errors": 0,
-    "warns": 2,
+    "warns": 3,
     "infos": 1,
     "verdict": "pass"
   },
@@ -26,13 +26,13 @@
       ],
       "counts": {
         "error": 0,
-        "warn": 2,
+        "warn": 3,
         "info": 1
       },
       "package": {
-        "file_count": 8,
-        "raw_bytes": 98124,
-        "zip_bytes": 31381,
+        "file_count": 9,
+        "raw_bytes": 104251,
+        "zip_bytes": 34806,
         "largest": {
           "file": "scripts/session_notes.py",
           "bytes": 41777
@@ -66,6 +66,15 @@
         ]
       },
       "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
         {
           "rule_id": "CLOUD003",
           "severity": "warn",

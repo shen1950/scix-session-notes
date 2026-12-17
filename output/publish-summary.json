@@ -1,0 +1,43 @@
+{
+  "skill_name": "scix-session-notes",
+  "cloud_channel": "bohr skills (ZIP staging)",
+  "checked_at": "2026-12-18",
+  "duplicate_check": {
+    "command": "bohr skills search --query session-notes / bohr skills list",
+    "visible_skills_scanned": 765,
+    "hits": 0
+  },
+  "zip": {
+    "path": "output/zip/scix-session-notes.zip",
+    "files": 7,
+    "bytes": 31963,
+    "layout": "scix-session-notes/{SKILL.md,README.md,LICENSE,scripts/,references/,tests/}"
+  },
+  "publish_check": {
+    "publishable": true,
+    "fileCount": 6,
+    "totalSizeBytes": 98009,
+    "checksum_prefix": "65c5a00f45039b76851b"
+  },
+  "result": {
+    "skill_id": 2579,
+    "version_id": "skillver_aBlHs0eM6VLGbsajJzxhFc1d",
+    "version_label": "1.0.0",
+    "source_draft_revision": 1,
+    "published_at": "2026-12-17T18:20:59.762Z",
+    "visibility_private_receipt": "ok",
+    "visibility_public_receipt": "ok",
+    "current_published_version_id": "skillver_aBlHs0eM6VLGbsajJzxhFc1d",
+    "versions_count": 1,
+    "detail_flags": {
+      "certified": false,
+      "scixVisible": false
+    }
+  },
+  "receipts_dir": "output/publish-logs/",
+  "notes": [
+    "preflight 无同名冲突，stagingId 02e44a76-c31d-4d96-86a0-f32256c68477",
+    "CLI 未发现单独的送审/认证/科学空间展示子命令；visibility public 已回执 ok:true",
+    "certified 与 scixVisible 仍为 false，是否在科学空间列表展示/认证需网页端确认"
+  ]
+}

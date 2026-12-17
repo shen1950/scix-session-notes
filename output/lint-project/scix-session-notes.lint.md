@@ -3,13 +3,14 @@
 - 路径：`D:\Claude\人工智能产品测试\projects\01-agent-tooling\scix-session-notes`
 - frontmatter name：`scix-session-notes`（YAML 解析器：pyyaml）
 - 判定：**PASS**（阈值：error）
-- 计数：error 0 / warn 2 / info 1
-- 上云包估算：8 个文件，原始 95.8 KiB，ZIP 估算 30.6 KiB；最大文件 `scripts/session_notes.py`（40.8 KiB）
+- 计数：error 0 / warn 3 / info 1
+- 上云包估算：9 个文件，原始 101.8 KiB，ZIP 估算 34.0 KiB；最大文件 `scripts/session_notes.py`（40.8 KiB）
 
-### 发现（3）
+### 发现（4）
 
 | 严重度 | 规则 | 位置 | 问题 | 修复建议 |
 |---|---|---|---|---|
+| warn | CLOUD003 | `.git:1` | 目录含不应随包上传的内容：.git（版本库目录） | 复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。 |
 | warn | CLOUD003 | `_scratch:1` | 目录含不应随包上传的内容：_scratch（一次性草稿目录） | 复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。 |
 | warn | CLOUD003 | `output:1` | 目录含不应随包上传的内容：output（本地产出/报告目录） | 复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。 |
 | info | TEST001 | `tests:1` | 发现 1 个测试文件；本工具默认不执行 | 在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。 |

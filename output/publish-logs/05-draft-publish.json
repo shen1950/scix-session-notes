@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "data": {
+    "version": {
+      "baselineVersionId": null,
+      "checksum": "65c5a00f45039b76851b2b177e3b65b9781af82b13fee6b21584ef5a696edcba",
+      "checksumAlgorithm": "sha256-v1",
+      "fileCount": 6,
+      "id": "skillver_aBlHs0eM6VLGbsajJzxhFc1d",
+      "legacyVersionLabel": "1.0.0",
+      "manifest": {
+        "configSchema": [],
+        "description": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+        "l0": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+        "l1": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+        "name": "scix-session-notes",
+        "permissions": [],
+        "type": "local",
+        "version": "1.0.0"
+      },
+      "publishedAt": "2026-12-17T18:20:59.762Z",
+      "releaseNotes": null,
+      "skillContent": "---\nname: scix-session-notes\ndescription: \"从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。\"\n---\n\n# 玻尔对话归档（scix-session-notes）\n\n把玻尔（Bohrium / SciX）桌面客户端留在本机的会话导出为可读的 Markdown：每个会话一份文件（标题、时间、模型等元信息 + 按顺序的用户/助手消息 + 可选工具调用摘要），另生成 `index.md` 索引。全程只读原库。\n\n## 何时使用 / 不适用\n\n- **使用**：用户想把玻尔里的对话/实验过程留档、导出成 Markdown 笔记、备份聊天记录、按时间或会话筛选导出一批会话。\n- **不适用**：改库、删会话、恢复被删对话；导出 Qoder/Claude/Codex 等其他 Agent 的会话；联网同步、上传云端或发布。\n\n## 工作流\n\n1. **定位数据库**：默认自动发现 `~/.bohrium/brain.db`（同目录 `conversations.sqlite3` 自动作为元数据补充）；可用 `--db` 指定 `brain.db` 或它所在目录。\n2. **只读快照导出**：运行 `scripts/session_notes.py`。脚本先把 `brain.db` 与 `conversations.sqlite3`（连同 `-wal` / `-shm`）复制到临时目录再读取，导出完清理临时副本；**不会以任何模式打开原库**。\n3. **先看索引**：把 `--out-dir` 指到私有目录（默认 `./session-notes`），打开生成的 `index.md` 确认会话数量与文件名，再按需查看各会话 `.md`。\n4. **按需加细节**：需要工具使用记录时加 `--with-tools`；需要把注入的上下文消息（runtime-context / skill-catalog / agent-instructions 等）也纳入时加 `--include-context`。\n5. **隐私提醒**：导出文件含真实对话内容，只写到用户私有目录；不要提交到公开仓库、不要放进共享目录，交付前确认位置。\n\n## 常用命令\n\n```bash\n# 1) 自动发现数据库，导出全部会话到 ./session-notes\npy -3 scripts/session_notes.py\n\n# 2) 指定数据库与输出目录，带工具调用摘要，打印 JSON 摘要（不含标题与正文）\npy -3 scripts/session_notes.py --db \u003c数据目录或 brain.db\u003e --out-dir \u003c导出目录\u003e --with-tools --json\n\n# 3) 按时间/数量/会话筛选\npy -3 scripts/session_notes.py --since 2026-12-01 --limit 20\npy -3 scripts/session_notes.py --session-id \u003c完整ID或唯一前缀或会话句柄\u003e\n\n# 4) 含注入上下文（默认不导出）\npy -3 scripts/session_notes.py --include-context --with-tools\n```\n\n## 参数\n\n| 参数 | 说明 |\n|---|---|\n| `--db PATH` | `brain.db` 路径或其所在目录；省略时自动发现 `~/.bohrium`（及环境变量 `BOHRIUM_HOME` / `BOHRIUM_DATA_DIR` / `BOHRIUM_DIR`） |\n| `--out-dir DIR` | 导出目录，默认 `./session-notes`；输出 `index.md` + 每个会话一份 `YYYY-MM-DD_\u003c会话ID前8位\u003e.md` |\n| `--since TIME` | 只导出该时间之后活跃的会话；支持 `YYYY-MM-DD`、`YYYY-MM-DD HH:MM[:SS]`、ISO 时间（无时区按本机时区） |\n| `--limit N` | 最多导出 N 个会话（按最近活跃时间倒序） |\n| `--session-id ID` | 只导出指定会话：完整会话 ID、唯一前缀或 `conversations.conversation_id` 句柄；匹配多个会报错 |\n| `--with-tools` | 在消息流中加入工具调用摘要：`\u003e 工具调用 \\`name\\`：参数 \\`...\\` → 成功/失败，输出 N 字符` |\n| `--include-context` | 额外输出注入型用户消息（标注 `## 上下文（kind）`） |\n| `--json` | 向标准输出打印 JSON 摘要（只有计数、时间、会话 ID、文件名、模型；**不含标题与正文**） |\n\n退出码：`0` 成功（含无匹配会话）；`2` 参数/数据库路径错误或找不到指定会话；`3` 数据库结构与预期不符（会报出实际表名/缺失列）；`1` 其他内部错误。\n\n## 输出格式\n\n- **会话文件**：YAML frontmatter（`title` / `session_id` / `created_at` / `updated_at` / `backend` / `agent_id` / `provider` / `model` / `workspace` / 消息计数 / `tools_included`）+ 元信息表 + `## 用户 · 时间`、`## 助手 · 时间` 依次排列；空会话写明“空会话”。\n- **索引文件** `index.md`：生成时间、数据源、筛选条件与会话表（时间、标题、用户/助手/工具数、模型、文件链接），按最近活跃倒序。\n- **JSON 摘要**：`totals`（总会话/匹配/导出、用户/助手/上下文消息数、工具调用数、事件与跳过/异常计数）与 `sessions[]`（会话 ID、文件名、时间、模型、计数、来源 `events` 或 `runs`）。\n\n## 只读与隐私红线\n\n- 原库只复制、不打开；临时副本用完即删。不要在脚本外手动打开原库写入。\n- 导出内容是真实对话：默认写到当前目录下的 `./session-notes`，请自行确认是私有位置；本仓库 `.gitignore` 已忽略 `_scratch/` 与 `session-notes/`。\n- `--json` 与终端摘要不打印标题、正文与工作区路径；含正文的只有导出目录里的 Markdown。\n- 不要把真实导出结果贴进公开 issue、测试夹具或 README；测试只用合成数据。\n\n## 限制（如实说明）\n\n- **schema 随版本变化**：读取的是 `brain.db` 的 `sessions` / `runs` / `events` 与 `conversations.sqlite3` 的 `conversations`，字段映射见 `references/schema-notes.md`；客户端升级后结构可能改变，届时会以退出码 3 提示实际表结构。\n- 默认只导出 `source.kind=user` 的真实用户消息和助手 `text` 块；`reasoning`（思维链）、`system` 消息、注入上下文、工具输出全文不导出（工具只出摘要）。\n- 云端会话（`backend=cloud-brain` 且无 `current_session_id`）没有本地消息内容，不会出现在导出里。\n- SQLite 损坏或加密、`events` 中个别 JSON 无法解析时会跳过异常事件并计入 `malformed_events`，不会伪造内容。\n- 只用 Python 3 标准库；需要 SQLite ≥ 3.37 的 STRICT 表支持（Python 3.11+ 自带满足）。\n\n## 参考\n\n- 表结构、事件类型与字段映射：`references/schema-notes.md`\n- 测试：`tests/test_session_notes.py`（合成 SQLite fixture，不接触真实库）\n",
+      "skillId": 2579,
+      "sourceDraftRevision": 1,
+      "totalSizeBytes": 98009,
+      "validationEvidence": {
+        "checkedDraftRevision": 1,
+        "checkedFileCount": 6,
+        "checkedTotalBytes": 98009,
+        "checks": [
+          {
+            "code": "draft_revision",
+            "status": "passed"
+          },
+          {
+            "code": "skill_md",
+            "status": "passed"
+          },
+          {
+            "code": "manifest",
+            "status": "passed"
+          },
+          {
+            "code": "file_integrity",
+            "status": "passed"
+          },
+          {
+            "code": "package",
+            "status": "passed"
+          }
+        ],
+        "checksumAlgorithm": "sha256-v1",
+        "contractVersion": 1,
+        "issues": [],
+        "source": "draft"
+      },
+      "versionNumber": 1
+    }
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "a3b006b5-11cb-4e2a-aeee-fea6ca4d1791",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills draft publish",
+    "duration_ms": 786,
+    "timestamp": 1797531659
+  }
+}

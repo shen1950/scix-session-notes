@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "data": {
+    "name": "scix-session-notes",
+    "visibility": "public"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "b49dfe67-67da-4c6e-97fb-94340c5b488d",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills visibility",
+    "duration_ms": 264,
+    "timestamp": 1797531664
+  }
+}

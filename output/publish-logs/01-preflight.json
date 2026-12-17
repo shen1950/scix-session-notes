@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "data": {
+    "conflict": null,
+    "description": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+    "expiresAt": "2026-12-17T18:50:46.431Z",
+    "name": "scix-session-notes",
+    "source": "upload",
+    "stagingId": "02e44a76-c31d-4d96-86a0-f32256c68477",
+    "version": "1.0.0"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "04b34f1d-1327-45d8-b918-c13e380700a7",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills preflight",
+    "duration_ms": 459,
+    "timestamp": 1797531646
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "data": {
+    "items": [
+      {
+        "baselineVersionId": null,
+        "checksum": "65c5a00f45039b76851b2b177e3b65b9781af82b13fee6b21584ef5a696edcba",
+        "checksumAlgorithm": "sha256-v1",
+        "id": "skillver_aBlHs0eM6VLGbsajJzxhFc1d",
+        "legacyVersionLabel": "1.0.0",
+        "publishedAt": "2026-12-17T18:20:59.762Z",
+        "releaseNotes": null,
+        "skillId": 2579,
+        "versionNumber": 1
+      }
+    ],
+    "nextBeforeVersionNumber": null,
+    "pagination": {
+      "page_size": 50,
+      "has_more": false,
+      "next_token": ""
+    },
+    "skill": {
+      "currentPublishedVersionId": "skillver_aBlHs0eM6VLGbsajJzxhFc1d",
+      "description": "从玻尔（Bohrium / SciX）本地对话数据库只读导出会话并整理成 Markdown 归档、实验记录或笔记：当用户说「导出玻尔对话」「把玻尔会话整理成 Markdown」「备份玻尔聊天记录」「导出实验记录」「scix 会话归档」时使用。不用于修改或删除玻尔数据库、恢复被删会话、导出其他 Agent 的会话，也不用于联网同步或云端发布。",
+      "descriptionZh": null,
+      "id": 2579,
+      "name": "scix-session-notes",
+      "nameZh": null,
+      "versioningState": "ready",
+      "visibility": "public"
+    }
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "918eb0dd-3127-4b3f-a440-d9057b6fd42a",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills versions list",
+    "duration_ms": 222,
+    "timestamp": 1797531666
+  }
+}
