@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-18 02:18:51",
+  "snapshot_files": [
+    "conversations.sqlite3",
+    "conversations.sqlite3-wal",
+    "conversations.sqlite3-shm",
+    "brain.db"
+  ],
+  "exit_code": 0,
+  "db": {
+    "brain": "brain.db",
+    "conversations": "conversations.sqlite3",
+    "snapshot_used": true
+  },
+  "totals": {
+    "sessions_total": 6,
+    "sessions_matched": 6,
+    "sessions_exported": 6,
+    "user_messages": 15,
+    "assistant_messages": 24,
+    "context_messages": 0,
+    "tool_calls": 155,
+    "events_total": 1165,
+    "events_skipped": 797,
+    "malformed_events": 0
+  },
+  "field_integrity": {
+    "sessions_with_provider_model": 6,
+    "sessions_with_malformed_events": 0,
+    "sessions_from_runs_fallback": 0,
+    "per_session_keys": [
+      "assistant_messages",
+      "backend",
+      "conversation_id",
+      "created_at",
+      "events_skipped",
+      "events_total",
+      "file",
+      "malformed_events",
+      "model",
+      "provider",
+      "session_id",
+      "source",
+      "tool_calls",
+      "updated_at",
+      "user_messages"
+    ]
+  },
+  "output_integrity": {
+    "index_exists": true,
+    "index_links_ok": true,
+    "frontmatter_ok": true,
+    "tool_line_total": 155,
+    "files_written": 6
+  },
+  "auto_discovery": {
+    "exit": 0,
+    "totals": {
+      "sessions_total": 6,
+      "sessions_matched": 6,
+      "sessions_exported": 1,
+      "user_messages": 2,
+      "assistant_messages": 11,
+      "context_messages": 0,
+      "tool_calls": 58,
+      "events_total": 286,
+      "events_skipped": 154,
+      "malformed_events": 0
+    }
+  },
+  "filter_checks": [
+    {
+      "label": "limit2",
+      "exit": 0,
+      "sessions_exported": 2,
+      "files": 3
+    },
+    {
+      "label": "with_tools",
+      "exit": 0,
+      "sessions_exported": 1,
+      "files": 2
+    }
+  ],
+  "original_untouched": true,
+  "original_fingerprint_names": [
+    "brain.db",
+    "conversations.sqlite3",
+    "conversations.sqlite3-wal"
+  ]
+}
